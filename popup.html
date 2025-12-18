@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">💼</span>
+                <h1>Job Assistant</h1>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Page 1: API Key -->
+            <div id="page-1" class="page active">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-circle">🔑</div>
+                        <h2>API Configuration</h2>
+                    </div>
+                    <div class="card-body">
+                        <label class="label">Gemini API Key</label>
+                        <div class="input-group">
+                            <input type="password" id="api-key-input" placeholder="Enter API key" class="input">
+                        </div>
+                        <p id="api-status" class="status-text"></p>
+                        <button id="save-api-key" class="btn btn-primary">Save</button>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="help-section">
+                            <p class="help-title">Need an API key?</p>
+                            <a href="https://makersuite.google.com/app/apikey" target="_blank" class="link">Get it from Google AI Studio →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 2: Resume Upload -->
+            <div id="page-2" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-circle">📄</div>
+                        <h2>Upload Resume</h2>
+                    </div>
+                    <div class="card-body">
+                        <label class="label">Option 1: Paste Resume Text (Recommended ⭐)</label>
+                        <textarea id="resume-text" class="textarea" placeholder="Paste your resume text here..."></textarea>
+                        <p class="hint-text">💡 Tip: Open your PDF, select all (Ctrl+A), copy (Ctrl+C), and paste here</p>
+                        
+                        <div class="divider-text">OR</div>
+                        
+                        <label class="label">Option 2: Upload .txt File</label>
+                        <div class="file-upload-area" id="file-upload-area">
+                            <input type="file" id="resume-upload" accept=".txt" hidden>
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">📎</span>
+                                <p class="upload-text" id="file-name">Click to upload .txt file</p>
+                                <p class="upload-hint">Only .txt files supported</p>
+                            </div>
+                        </div>
+                        <p id="resume-status" class="status-text"></p>
+                        <button id="save-resume" class="btn btn-primary">Save Resume</button>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="privacy-note">
+                            <span class="privacy-icon">🔒</span>
+                            <span class="privacy-text">Stored locally on your device</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Actions and Results -->
+            <div id="page-3" class="page">
+                <div class="actions-layout">
+                    <div class="actions-sidebar">
+                        <h3 class="sidebar-title">Actions</h3>
+                        <button id="job-fit-btn" class="action-btn">
+                            <span class="action-icon">📊</span>
+                            <div class="action-text">
+                                <div class="action-title">Job Fit Analysis</div>
+                                <div class="action-desc">Analyze match</div>
+                            </div>
+                        </button>
+                        <button id="cover-letter-btn" class="action-btn">
+                            <span class="action-icon">✉️</span>
+                            <div class="action-text">
+                                <div class="action-title">Cover Letter</div>
+                                <div class="action-desc">Generate letter</div>
+                            </div>
+                        </button>
+                        <button id="fill-form-btn" class="action-btn">
+                            <span class="action-icon">📝</span>
+                            <div class="action-text">
+                                <div class="action-title">Fill Form</div>
+                                <div class="action-desc">Auto-fill data</div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="result-panel">
+                        <div class="result-header">
+                            <h3>Result</h3>
+                            <div class="result-actions">
+                                <button id="copy-result" class="icon-btn hidden" title="Copy to clipboard">📋</button>
+                                <button id="download-doc" class="icon-btn hidden" title="Download as .doc">💾</button>
+                            </div>
+                        </div>
+                        <div id="result-display" class="result-content">
+                            <p class="placeholder-text">Select an action to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="1">
+                <span class="nav-icon">🔑</span>
+                <span class="nav-label">API</span>
+            </button>
+            <button class="nav-item" data-page="2">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">Resume</span>
+            </button>
+            <button class="nav-item" data-page="3">
+                <span class="nav-icon">⚡</span>
+                <span class="nav-label">Actions</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
